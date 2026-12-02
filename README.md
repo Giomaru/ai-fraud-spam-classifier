@@ -25,6 +25,10 @@ Al abrir `http://localhost:8000` aparece **Centinela**, una interfaz para probar
 
 La interfaz usa endpoints `/demo` sin API key (un mensaje a la vez); se desactivan con `PUBLIC_DEMO=false`. La API `/v1` sigue protegida.
 
+## Publicarla
+
+`render.yaml` la despliega en Render (plan gratuito, Docker). El contenedor toma el puerto de `PORT` si el hosting lo asigna (en local, 8000). La interfaz usa `/demo`; la API `/v1` queda protegida con una `API_KEY` que Render genera sola. `ANTHROPIC_API_KEY` es opcional.
+
 ## Arquitectura
 
 ```

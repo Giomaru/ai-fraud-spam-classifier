@@ -1,0 +1,16 @@
+# Blueprint de Render: despliega Centinela y la API (plan gratuito, Docker).
+# La interfaz usa los endpoints /demo; la API /v1 queda protegida con una API key
+# que Render genera sola. ANTHROPIC_API_KEY es opcional: sin ella se usa solo el modelo ML.
+services:
+  - type: web
+    name: centinela
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: API_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
