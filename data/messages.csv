@@ -1,0 +1,76 @@
+text,label
+"Tu cuenta BCP ha sido bloqueada. Ingresa a bcp-seguridad-pe.com para validar tus datos",fraude
+"Yape: recibiste un pago de S/ 850. Para liberarlo confirma tu clave en yape-validar.net",fraude
+"SUNAT: tienes una devolución pendiente de S/ 1,240. Registra tu tarjeta en sunat-devoluciones.info",fraude
+"Hola mamá, cambié de número. Necesito que me yapees 300 soles urgente, después te explico",fraude
+"Interbank: detectamos un consumo no reconocido. Llama al 01-555-0199 y dicta tu código OTP",fraude
+"Estimado cliente, su tarjeta Visa será desactivada hoy. Actualice su CVV en el siguiente enlace",fraude
+"Ganaste un sorteo de Saga Falabella. Para recibir tu premio deposita S/ 50 por gastos de envío",fraude
+"Tu paquete de Olva Courier está retenido en aduanas. Paga S/ 12.90 aquí para liberarlo",fraude
+"BBVA: su token digital expiró. Ingrese usuario y contraseña en bbva-token-pe.com",fraude
+"Oferta de trabajo remoto: gana 500 dólares diarios dando likes. Solo paga la inscripción de 80 soles",fraude
+"Reniec: su DNI será anulado por datos incompletos. Valide su identidad enviando foto del DNI y selfie",fraude
+"Movistar: tu línea será suspendida. Envía el código que te llegó por SMS para evitarlo",fraude
+"Inversión garantizada en criptomonedas: duplica tu dinero en 7 días, deposita a esta cuenta",fraude
+"Tu cuenta de Netflix fue suspendida por un problema de pago. Actualiza tu tarjeta en netflix-pagos.co",fraude
+"Le escribimos del área de seguridad de su banco. Por favor indíquenos los 16 dígitos de su tarjeta",fraude
+"Felicidades, tu número fue seleccionado para un bono del Estado de S/ 760. Cobra con tu clave de banca",fraude
+"Su cuenta de WhatsApp será cerrada. Reenvíe el código de 6 dígitos que acaba de recibir",fraude
+"Préstamo aprobado sin revisar Infocorp. Solo transfiere S/ 150 de comisión para el desembolso",fraude
+"Scotiabank: confirmamos un retiro de S/ 2,000. Si no fue usted ingrese a scotia-alerta.net",fraude
+"Tu cuenta de PayPal tiene una limitación. Verifica tu identidad con tu contraseña aquí",fraude
+"Agente de Mercado Libre: tu compra fue cancelada, para el reembolso dame tu clave de Yape",fraude
+"Tienes una multa de tránsito pendiente del SAT. Págala con descuento en sat-multas-lima.com",fraude
+"Hola, soy tu sobrino, tuve un accidente y necesito dinero ya, deposítame a esta cuenta",fraude
+"Su clave de banca por internet vence hoy. Responda este mensaje con su usuario y clave actual",fraude
+"Ganaste un iPhone 17. Reclámalo hoy pagando solo el envío con tu tarjeta de crédito",fraude
+"Aprovecha 70% de descuento en toda la tienda este fin de semana. Visita nuestra web",spam
+"Últimos días del Cyber Wow: zapatillas desde S/ 59. Compra ya",spam
+"Suscríbete a nuestro boletín y recibe cupones exclusivos todas las semanas",spam
+"Promo 2x1 en pizzas familiares solo hoy. Pide por delivery",spam
+"Bajar de peso rápido con nuestras cápsulas naturales. Resultados en 10 días",spam
+"Nuevo curso online de marketing digital con certificado. Matricúlate con 50% de descuento",spam
+"Gana puntos dobles en tus compras con nuestra tarjeta de fidelidad",spam
+"Llegó la nueva colección de verano. Envío gratis por compras mayores a S/ 199",spam
+"Plan postpago con gigas ilimitados a solo S/ 39.90 al mes. Cámbiate hoy",spam
+"Gimnasio con matrícula gratis este mes. Ven y conoce nuestras instalaciones",spam
+"Descarga nuestra app y obtén S/ 20 de descuento en tu primer pedido",spam
+"Remate de departamentos en Surco con bono de entrada. Agenda tu visita",spam
+"Seminario gratuito: cómo ser millonario con bienes raíces. Cupos limitados",spam
+"No te pierdas el concierto del año, preventa exclusiva para clientes",spam
+"Seguro vehicular con 30% de descuento el primer año. Cotiza en línea",spam
+"Compra 3 y lleva 4 en toda la línea de cuidado personal",spam
+"Te invitamos a nuestro webinar sobre tendencias de moda 2027",spam
+"Restaurante nuevo en Miraflores: 20% de descuento mostrando este mensaje",spam
+"Clases de inglés con nativos, primera clase gratis. Inscríbete",spam
+"Hot Sale: televisores 4K con hasta 40% de descuento",spam
+"Recarga S/ 10 y recibe el doble de megas por tiempo limitado",spam
+"Nuevo menú de temporada, haz tu reserva por WhatsApp",spam
+"Ofertas exclusivas para socios: lentes de sol a mitad de precio",spam
+"Únete a nuestro club de vinos y recibe una botella de regalo",spam
+"Black Friday adelantado: laptops gamer con cuotas sin intereses",spam
+"Hola Giomar, te confirmo la reunión del jueves a las 10 am en la oficina",legitimo
+"Tu pedido #4521 fue entregado. Gracias por comprar con nosotros",legitimo
+"Recordatorio: tu cita dental es mañana a las 4 pm. Responde SI para confirmar",legitimo
+"Te envío el informe de ventas de noviembre para tu revisión",legitimo
+"BCP: realizaste una compra de S/ 45.90 en Plaza Vea con tu tarjeta terminada en 1234",legitimo
+"Mañana no habrá clases por mantenimiento del local, se recuperan el sábado",legitimo
+"Ya llegué al restaurante, te espero en la mesa del fondo",legitimo
+"Su recibo de luz de diciembre está disponible en la app de Enel",legitimo
+"Hola, ¿puedes revisar el pull request antes de las 5? Gracias",legitimo
+"Gracias por tu pago. Tu suscripción fue renovada hasta enero de 2027",legitimo
+"El técnico llegará entre las 2 y 4 pm para instalar el internet",legitimo
+"Feliz cumpleaños, que la pases muy bien con tu familia",legitimo
+"Te paso el link de la reunión de Teams para las 3 pm",legitimo
+"Tu código de verificación para iniciar sesión es 482913. No lo compartas con nadie",legitimo
+"Confirmamos tu reserva para 2 personas el sábado a las 8 pm",legitimo
+"La factura electrónica F001-2341 fue emitida correctamente",legitimo
+"Hola, ya hice la transferencia del adelanto, te paso el voucher",legitimo
+"Recuerda traer tu DNI para la entrevista de mañana",legitimo
+"El despliegue a producción terminó sin errores",legitimo
+"Mamá, llego tarde hoy, me quedé en la universidad haciendo un trabajo",legitimo
+"Tu solicitud de vacaciones fue aprobada del 15 al 22 de enero",legitimo
+"Yape: Juan Pérez te envió S/ 25.00",legitimo
+"Su paquete fue despachado y llegará en 2 días hábiles",legitimo
+"Nos vemos en el partido del domingo, lleva la pelota",legitimo
+"Adjunto la cotización solicitada para el desarrollo de la página web",legitimo
