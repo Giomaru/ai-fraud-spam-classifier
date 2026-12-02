@@ -1,5 +1,9 @@
 # Centinela · AI Fraud & Spam Classifier
 
+**Demo en vivo:** https://centinela-lt42.onrender.com · Documentación de la API: [/docs](https://centinela-lt42.onrender.com/docs)
+
+> En el plan gratuito de Render el servicio se duerme tras 15 minutos sin visitas: la primera carga puede tardar unos 30–60 segundos.
+
 ![Interfaz web de Centinela](docs/screenshot.png)
 
 Aplicación web + API REST que clasifica mensajes (SMS, WhatsApp, correo) en **fraude**, **spam** o **legítimo**, pensada para el contexto peruano (suplantación de BCP, Yape, SUNAT, Reniec, "familiar en apuros", etc.).
@@ -27,7 +31,7 @@ La interfaz usa endpoints `/demo` sin API key (un mensaje a la vez); se desactiv
 
 ## Publicarla
 
-`render.yaml` la despliega en Render (plan gratuito, Docker). El contenedor toma el puerto de `PORT` si el hosting lo asigna (en local, 8000). La interfaz usa `/demo`; la API `/v1` queda protegida con una `API_KEY` que Render genera sola. `ANTHROPIC_API_KEY` es opcional.
+`render.yaml` la despliega en Render (plan gratuito, Docker); así corre la demo en vivo. El contenedor toma el puerto de `PORT` si el hosting lo asigna (en local, 8000). La interfaz usa `/demo`; la API `/v1` queda protegida con una `API_KEY` que Render genera sola. `ANTHROPIC_API_KEY` es opcional.
 
 ## Arquitectura
 
