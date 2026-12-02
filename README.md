@@ -1,6 +1,8 @@
-# AI Fraud & Spam Classifier
+# Centinela · AI Fraud & Spam Classifier
 
-API REST que clasifica mensajes (SMS, WhatsApp, correo) en **fraude**, **spam** o **legítimo**, pensada para el contexto peruano (suplantación de BCP, Yape, SUNAT, Reniec, "familiar en apuros", etc.).
+![Interfaz web de Centinela](docs/screenshot.png)
+
+Aplicación web + API REST que clasifica mensajes (SMS, WhatsApp, correo) en **fraude**, **spam** o **legítimo**, pensada para el contexto peruano (suplantación de BCP, Yape, SUNAT, Reniec, "familiar en apuros", etc.).
 
 Combina dos motores de IA:
 
@@ -10,6 +12,18 @@ Combina dos motores de IA:
 | **LLM** | Claude (Anthropic API) con salida estructurada validada con Pydantic | Solo cuando el modelo ML tiene baja confianza |
 
 Si el LLM no responde, alcanza un límite de uso o se niega, la API devuelve el resultado ML marcado como `ml-fallback`. **El servicio nunca se cae por depender de un tercero.**
+
+## Interfaz web
+
+Al abrir `http://localhost:8000` aparece **Centinela**, una interfaz para probar el detector:
+
+- Pegas un mensaje o eliges un ejemplo (falso Yape, falsa SUNAT, "familiar en apuros", promoción, mensaje normal).
+- Ves el veredicto con su color, el porcentaje de confianza, el motor que respondió y las señales detectadas.
+- Actividad reciente y distribución de resultados en tiempo real.
+- Diseño adaptable a celular, tablet y PC, sin frameworks ni dependencias externas (HTML, CSS y JavaScript).
+- Enlaces compartibles: `/?q=texto` analiza el mensaje al abrir la página.
+
+La interfaz usa endpoints `/demo` sin API key (un mensaje a la vez); se desactivan con `PUBLIC_DEMO=false`. La API `/v1` sigue protegida.
 
 ## Arquitectura
 
@@ -41,6 +55,7 @@ Si el LLM no responde, alcanza un límite de uso o se niega, la API devuelve el 
 
 | Método | Ruta | Descripción |
 |---|---|---|
+| GET | `/` | Interfaz web |
 | GET | `/health` | Estado del servicio y si el LLM está activo |
 | POST | `/v1/classify` | Clasifica un mensaje |
 | POST | `/v1/classify/batch` | Clasifica hasta 50 mensajes |

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centinela · Detector de fraude y spam con IA</title>
+  <meta name="description" content="Analiza mensajes de SMS, WhatsApp o correo y detecta fraude o spam con un modelo híbrido de machine learning y Claude.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.6 12 15 6.9-1.4 12-7.5 12-15V7z' fill='%2334d399'/></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.6 12 15 6.9-1.4 12-7.5 12-15V7z"/><path class="check" d="m11 16 3.5 3.5L21 13"/></svg>
+      <span>Centinela</span>
+    </a>
+    <nav>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="/docs">API</a>
+      <a href="https://github.com/Giomaru/ai-fraud-spam-classifier" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span> Machine learning + Claude</p>
+      <h1>¿Ese mensaje es <em>real</em> o es una <em class="danger">estafa</em>?</h1>
+      <p class="lead">Pega un SMS, WhatsApp o correo. Centinela lo clasifica como <b class="t-fraude">fraude</b>, <b class="t-spam">spam</b> o <b class="t-legitimo">legítimo</b> en milisegundos y te explica por qué.</p>
+      <ul class="kpis" aria-label="Métricas">
+        <li><strong id="kpi-total">0</strong><span>mensajes analizados</span></li>
+        <li><strong id="kpi-latency">0 ms</strong><span>latencia promedio</span></li>
+        <li><strong id="kpi-engine">ML</strong><span>motores activos</span></li>
+      </ul>
+    </section>
+
+    <section class="workspace">
+      <form class="card composer" id="form">
+        <div class="card-head">
+          <h2>Analiza un mensaje</h2>
+          <span class="counter" id="counter">0 / 2000</span>
+        </div>
+        <label class="sr" for="text">Mensaje a analizar</label>
+        <div class="bubble-wrap">
+          <textarea id="text" maxlength="2000" rows="6" placeholder="Ej.: Yape: recibiste S/ 850. Para liberarlo confirma tu clave en yape-validar.net" required></textarea>
+        </div>
+        <p class="hint">Prueba con un ejemplo:</p>
+        <div class="chips" id="chips">
+          <button type="button" data-text="Yape: recibiste un pago de S/ 850. Para liberarlo confirma tu clave en yape-validar.net">🔐 Falso Yape</button>
+          <button type="button" data-text="SUNAT: tienes una devolución pendiente de S/ 1,240. Registra tu tarjeta en sunat-devoluciones.info">🏛️ Falsa SUNAT</button>
+          <button type="button" data-text="Hola mamá, cambié de número. Necesito que me yapees 300 soles urgente, después te explico">📱 Familiar en apuros</button>
+          <button type="button" data-text="Últimos días del Cyber Wow: zapatillas desde S/ 59. Compra ya en nuestra tienda">🛍️ Promoción</button>
+          <button type="button" data-text="Hola, te confirmo la reunión del jueves a las 10 am en la oficina">✅ Mensaje normal</button>
+        </div>
+        <button class="primary" id="submit" type="submit">
+          <span class="label">Analizar mensaje</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+        <p class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> para analizar</p>
+      </form>
+
+      <section class="card result" id="result" aria-live="polite">
+        <div class="empty" id="empty">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 10 15v15c0 14 9.6 25.4 22 28 12.4-2.6 22-14 22-28V15z"/><circle cx="32" cy="31" r="7"/><path d="m37 36 7 7"/></svg>
+          <h2>Tu resultado aparecerá aquí</h2>
+          <p>Escribe o elige un ejemplo y pulsa <b>Analizar</b>.</p>
+        </div>
+
+        <div class="verdict" id="verdict" hidden>
+          <div class="verdict-top">
+            <div>
+              <p class="verdict-kicker">Resultado</p>
+              <h2 class="verdict-label" id="v-label">Fraude</h2>
+              <p class="verdict-text" id="v-text"></p>
+            </div>
+            <div class="gauge" id="gauge" role="img" aria-label="Confianza">
+              <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="value" id="gauge-arc" cx="60" cy="60" r="50"/></svg>
+              <div class="gauge-num"><strong id="v-conf">0%</strong><span>confianza</span></div>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="badge" id="v-engine">Modelo ML</span>
+            <span class="badge ghost" id="v-latency">0 ms</span>
+          </div>
+          <h3>Señales detectadas</h3>
+          <ul class="reasons" id="v-reasons"></ul>
+          <p class="disclaimer">Resultado automático con fines demostrativos. Ante la duda, nunca compartas claves ni códigos y contacta a tu banco por sus canales oficiales.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="insights">
+      <div class="card">
+        <div class="card-head"><h2>Actividad reciente</h2></div>
+        <ul class="history" id="history"><li class="muted">Aún no hay mensajes analizados.</li></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Distribución</h2></div>
+        <div class="donut-wrap">
+          <div class="donut" id="donut"><div><strong id="donut-total">0</strong><span>total</span></div></div>
+          <ul class="legend" id="legend">
+            <li><i class="c-fraude"></i>Fraude <b data-k="fraude">0</b></li>
+            <li><i class="c-spam"></i>Spam <b data-k="spam">0</b></li>
+            <li><i class="c-legitimo"></i>Legítimo <b data-k="legitimo">0</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="como-funciona">
+      <h2>Cómo funciona</h2>
+      <p class="lead small">Un pipeline híbrido: rápido y barato cuando puede, inteligente cuando lo necesita, y que nunca se cae.</p>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3>Modelo de machine learning</h3>
+          <p>TF-IDF de palabras y caracteres + regresión logística (scikit-learn). Responde en milisegundos y sin costo.</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>Claude para los casos dudosos</h3>
+          <p>Si la confianza es menor al 80 %, el mensaje pasa a Claude, que responde en JSON validado con Pydantic.</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>Respaldo garantizado</h3>
+          <p>Si el LLM falla o no está configurado, se usa el resultado del modelo ML. Todo queda en PostgreSQL.</p>
+        </li>
+      </ol>
+      <p class="stack">Python · FastAPI · scikit-learn · Claude API · PostgreSQL · Docker · GitHub Actions</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hecho por <a href="https://www.linkedin.com/in/giomaru/" target="_blank" rel="noopener">Giomar Ramírez</a> · Lima, Perú</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     # Si el modelo ML tiene confianza >= a este umbral, no se consulta al LLM (ahorra costo).
     ml_confidence_threshold: float = 0.80
 
+    # Interfaz web de demostración en "/" (endpoints /demo sin API key).
+    public_demo: bool = True
+
     max_text_length: int = 2000
     max_batch_size: int = 50
 

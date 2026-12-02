@@ -5,9 +5,12 @@ from __future__ import annotations
 import hmac
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request, status
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -84,23 +87,63 @@ def classify_batch(body: BatchRequest, db: DB, service: Service):
     return [to_response(service.classify(db, t)) for t in body.texts]
 
 
-@app.get("/v1/classifications", response_model=list[HistoryItem], dependencies=protected, tags=["historial"])
-def history(
-    db: DB,
-    label: Annotated[str | None, Query(pattern="^(fraude|spam|legitimo)$")] = None,
-    limit: Annotated[int, Query(ge=1, le=100)] = 20,
-    offset: Annotated[int, Query(ge=0)] = 0,
-):
+def query_history(db: Session, label: str | None, limit: int, offset: int) -> list[dict]:
     q = select(Classification).order_by(Classification.id.desc()).limit(limit).offset(offset)
     if label:
         q = q.where(Classification.label == label)
     return [{**to_response(c), "text": c.text, "created_at": c.created_at} for c in db.scalars(q)]
 
 
-@app.get("/v1/stats", response_model=Stats, dependencies=protected, tags=["historial"])
-def stats(db: DB):
+def query_stats(db: Session) -> Stats:
     total = db.scalar(select(func.count(Classification.id))) or 0
     by_label = dict(db.execute(select(Classification.label, func.count()).group_by(Classification.label)).all())
     by_engine = dict(db.execute(select(Classification.engine, func.count()).group_by(Classification.engine)).all())
     avg = db.scalar(select(func.avg(Classification.latency_ms))) or 0.0
     return Stats(total=total, by_label=by_label, by_engine=by_engine, avg_latency_ms=round(float(avg), 2))
+
+
+LabelFilter = Annotated[str | None, Query(pattern="^(fraude|spam|legitimo)$")]
+Limit = Annotated[int, Query(ge=1, le=100)]
+Offset = Annotated[int, Query(ge=0)]
+
+
+@app.get("/v1/classifications", response_model=list[HistoryItem], dependencies=protected, tags=["historial"])
+def history(db: DB, label: LabelFilter = None, limit: Limit = 20, offset: Offset = 0):
+    return query_history(db, label, limit, offset)
+
+
+@app.get("/v1/stats", response_model=Stats, dependencies=protected, tags=["historial"])
+def stats(db: DB):
+    return query_stats(db)
+
+
+# --- Demo web --------------------------------------------------------------
+# La interfaz web usa estos endpoints sin API key. Solo clasifican un mensaje a la vez
+# y se pueden desactivar con PUBLIC_DEMO=false; la API /v1 sigue protegida.
+
+STATIC_DIR = Path(__file__).parent / "static"
+demo = APIRouter(prefix="/demo", tags=["demo web"])
+
+
+@demo.post("/classify", response_model=ClassifyResponse)
+def demo_classify(body: ClassifyRequest, db: DB, service: Service):
+    return to_response(service.classify(db, body.text))
+
+
+@demo.get("/classifications", response_model=list[HistoryItem])
+def demo_history(db: DB, limit: Annotated[int, Query(ge=1, le=20)] = 8):
+    return query_history(db, None, limit, 0)
+
+
+@demo.get("/stats", response_model=Stats)
+def demo_stats(db: DB):
+    return query_stats(db)
+
+
+if settings.public_demo:
+    app.include_router(demo)
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+    @app.get("/", include_in_schema=False)
+    def home() -> FileResponse:
+        return FileResponse(STATIC_DIR / "index.html")

@@ -94,3 +94,16 @@ def test_llm_failure_falls_back_to_ml(client):
 def test_ml_model_loads_and_predicts():
     pred = MLClassifier().predict("Reniec: su DNI será anulado, envíe foto y selfie")
     assert pred.label in {"fraude", "spam", "legitimo"}
+
+
+def test_home_page_and_demo_endpoints(client):
+    home = client.get("/")
+    assert home.status_code == 200 and "Centinela" in home.text
+    assert client.get("/static/app.js").status_code == 200
+
+    # La demo no requiere API key.
+    r = client.post("/demo/classify", json={"text": "Promo 2x1 en pizzas hoy"}, headers={"X-API-Key": ""})
+    assert r.status_code == 200
+    assert client.get("/demo/stats", headers={"X-API-Key": ""}).json()["total"] == 1
+    assert len(client.get("/demo/classifications", headers={"X-API-Key": ""}).json()) == 1
+    assert client.get("/demo/classifications?limit=500").status_code == 422
